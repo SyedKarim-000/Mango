@@ -1,0 +1,32 @@
+﻿@model CouponDto
+<form asp-action="CouponCreate">
+    <h1 class="container border p-3">
+        Create Cupon
+    </h1>
+    <div class="form-group">
+        <label for="exampleInputEmail1">Coupon Code</label>
+        <input asp-for="CouponCode" type="text" class="form-control" id="CC1" aria-describedby="emailHelp" placeholder="Coupon Code">
+        <span asp-validation-for="CouponCode" class="text-bg-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label for="exampleInputPassword1">Discount Amount</label>
+        <input asp-for="DiscountAmount" type="number" class="form-control" id="DA1" aria-describedby="emailHelp" placeholder="Discount Amount">
+        <span asp-validation-for="DiscountAmount" class="text-bg-danger"></span>
+    </div>
+    <div class="form-group">
+        <label for="exampleInputPassword1">Minimum Amount</label>
+        <input asp-for="MinAmount" type="number" class="form-control" id="MA1" aria-describedby="emailHelp" placeholder="Minimum Amount">
+        <span asp-validation-for="MinAmount" class="text-bg-danger"></span>
+    </div>
+    <div class="form-group form-check" style="padding-top:10px">
+        <button type="submit" class="btn btn-primary">Create Coupon</button>
+
+        <a asp-action="CouponIndex" class="btn btn-outline-primary">
+            <i class="bi text-bg-info"></i> Back to List
+        </a>
+    </div>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"></partial>
+}
